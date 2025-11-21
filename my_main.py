@@ -161,7 +161,7 @@ def main():
     parser.add_argument('--num_layers', type=int, default=1, help='Number of transformer layers')
 
     # Feature usage flags
-    parser.add_argument('--use_irt_features', type=bool, default=True, help='Use IRT features')
+    parser.add_argument('--use_irt_features', type=bool, default=False, help='Use IRT features')
     parser.add_argument('--use_time_intervals', type=bool, default=True, help='Use time interval features')
 
     dataset = 'assist2009_enhanced'

@@ -70,7 +70,6 @@ class TwoPL:
             item_data[i]['subjects'].append(s)
             item_data[i]['responses'].append(r)
 
-        # 优化每个题目的参数
         for i in range(self.num_items):
             if i not in item_data or len(item_data[i]['responses']) == 0:
                 continue
@@ -84,9 +83,12 @@ class TwoPL:
                 x0=[self.a[i], self.b[i]],
                 args=(theta_values, i_responses),
                 method='L-BFGS-B',
-                bounds=[(1e-5, 5), (-5, 5)],  # 添加合理的边界
+                bounds=[(1e-5, 5), (-5, 5)],
                 options={'maxiter': 50}
             )
+
+            if result.success:
+                self.a[i], self.b[i] = result.x
 
     def _compute_log_likelihood(self, responses, subjects, items):
         logits = self.a[items] * (self.theta[subjects] - self.b[items])
@@ -163,7 +165,7 @@ if __name__ == "__main__":
         num_items=len(problem_map),
         num_subjects=len(user_map),
         max_iter=50,
-        tol=1e-4
+        tol=1E-5
     )
 
     training_data = irt_data[['student_id', 'item_id', 'response']].values.tolist()

@@ -61,7 +61,6 @@ class DATA_ENHANCED(DATA_RAW):
             filtered_data = filtered_data[filtered_data['ms_first_response'] > 0]
             filtered_data = filtered_data.dropna(subset=['skill_id', 'problem_id'])
 
-            # 按学生组织数据
             students_data = {}
             for _, row in tqdm(filtered_data.iterrows(), total=len(filtered_data)):
                 user_id = int(row['user_id'])
@@ -176,7 +175,7 @@ class DATA_ENHANCED(DATA_RAW):
             num_items=num_items,
             num_subjects=num_subjects,
             max_iter=50,
-            tol=1e-5
+            tol=1E-4
         )
 
         model.fit(processed_data)
